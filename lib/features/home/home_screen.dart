@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget {
               const Icon(Icons.travel_explore, size: 96),
               const SizedBox(height: 16),
               Text(
-                'PiekieVision',
+                'Poke’Vision',
                 textAlign: TextAlign.center,
                 style: text.displaySmall?.copyWith(fontWeight: FontWeight.bold),
               ),
