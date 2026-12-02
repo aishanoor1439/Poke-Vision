@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import '../../core/vision/photo_coach.dart';
 
 class CameraScreen extends StatefulWidget {
   const CameraScreen({super.key});
@@ -14,6 +15,8 @@ class _CameraScreenState extends State<CameraScreen>
   CameraController? _controller;
   String? _error;
   XFile? _photo;
+  CoachResult? _coach;
+  bool _analyzing = false;
   bool _busy = false;
 
   @override
@@ -55,7 +58,6 @@ class _CameraScreenState extends State<CameraScreen>
     }
   }
 
-  // Release the camera when the app goes to the background, restart when it returns
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.inactive) {
@@ -79,7 +81,19 @@ class _CameraScreenState extends State<CameraScreen>
     setState(() => _busy = true);
     try {
       final file = await c.takePicture();
-      if (mounted) setState(() => _photo = file);
+      if (!mounted) return;
+      setState(() {
+        _photo = file;
+        _coach = null;
+        _analyzing = true;
+      });
+      final result = await PhotoCoach.analyze(file.path);
+      if (mounted) {
+        setState(() {
+          _coach = result;
+          _analyzing = false;
+        });
+      }
     } on CameraException catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -89,6 +103,21 @@ class _CameraScreenState extends State<CameraScreen>
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  void _retake() {
+    setState(() {
+      _photo = null;
+      _coach = null;
+      _analyzing = false;
+    });
+  }
+
+  void _useIt() {
+    // Step 10 will send _coach!.rgb224 to the model
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Recognition comes in Step 10!')),
+    );
   }
 
   @override
@@ -134,6 +163,8 @@ class _CameraScreenState extends State<CameraScreen>
   }
 
   Widget _buildPreview() {
+    final coach = _coach;
+    final good = coach?.isGood ?? false;
     return Column(
       children: [
         Expanded(
@@ -146,25 +177,54 @@ class _CameraScreenState extends State<CameraScreen>
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(24, 4, 24, 20),
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: _analyzing
+              ? const Padding(
+                  padding: EdgeInsets.all(8),
+                  child: CircularProgressIndicator(),
+                )
+              : coach == null
+                  ? const SizedBox.shrink()
+                  : Column(
+                      children: [
+                        Text(
+                          coach.message,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        // Debug line for tuning (we will hide it later)
+                        Text(
+                          'sharpness ${coach.sharpness.toStringAsFixed(0)}'
+                          '  |  brightness ${coach.brightness.toStringAsFixed(0)}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
           child: Column(
             children: [
+              if (good)
+                ElevatedButton.icon(
+                  onPressed: _useIt,
+                  icon: const Icon(Icons.check_circle),
+                  label: const Text('Looks good!'),
+                ),
+              if (good) const SizedBox(height: 12),
               ElevatedButton.icon(
-                onPressed: () {
-                  // Step 10 will send this photo to the model
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Recognition comes in Step 10!')),
-                  );
-                },
-                icon: const Icon(Icons.check_circle),
-                label: const Text('Looks good!'),
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton.icon(
-                onPressed: () => setState(() => _photo = null),
+                onPressed: _analyzing ? null : _retake,
                 icon: const Icon(Icons.replay),
                 label: const Text('Retake'),
               ),
+              if (!good && coach != null) ...[
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: _useIt,
+                  child: const Text('Use it anyway'),
+                ),
+              ],
             ],
           ),
         ),
