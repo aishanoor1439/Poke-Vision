@@ -1,0 +1,886 @@
+[
+  {
+    "id": "airplane",
+    "name": "Airplane",
+    "emoji": "✈️",
+    "category": "Vehicles",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Airplanes have wings that lift them into the sky.",
+      "Pilots fly airplanes from a room at the front called the cockpit.",
+      "Some airplanes can carry hundreds of people."
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "emoji": "🍎",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Apples grow on trees.",
+      "Apples can be red, green or yellow.",
+      "An apple is mostly water, so it is juicy."
+    ]
+  },
+  {
+    "id": "backpack",
+    "name": "Backpack",
+    "emoji": "🎒",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A backpack carries your things on your back.",
+      "Students use backpacks to carry books to school.",
+      "Straps on both shoulders make a backpack easier to carry."
+    ]
+  },
+  {
+    "id": "ball",
+    "name": "Ball",
+    "emoji": "⚽",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Balls are round so they can roll and bounce.",
+      "People play many games with balls, like football and cricket.",
+      "Some balls are hollow and filled with air."
+    ]
+  },
+  {
+    "id": "balloon",
+    "name": "Balloon",
+    "emoji": "🎈",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Balloons float up when they are filled with a gas called helium.",
+      "Helium is lighter than the air around us.",
+      "A balloon pops when it stretches too much."
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "emoji": "🍌",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Bananas grow in bunches called hands.",
+      "A banana peel turns from green to yellow as the fruit ripens.",
+      "Bananas are a quick snack that gives you energy."
+    ]
+  },
+  {
+    "id": "bear",
+    "name": "Bear",
+    "emoji": "🐻",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Bears have thick fur to keep them warm.",
+      "Many bears eat both plants and meat.",
+      "Some bears sleep through much of the winter."
+    ]
+  },
+  {
+    "id": "bee",
+    "name": "Bee",
+    "emoji": "🐝",
+    "category": "Animals",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Bees make honey from flower nectar.",
+      "Bees carry pollen from flower to flower, which helps plants grow fruit.",
+      "A bee has five eyes."
+    ]
+  },
+  {
+    "id": "bicycle",
+    "name": "Bicycle",
+    "emoji": "🚲",
+    "category": "Vehicles",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A bicycle moves when you push the pedals.",
+      "Riding a bicycle is good exercise.",
+      "Always wear a helmet when you ride."
+    ]
+  },
+  {
+    "id": "bird",
+    "name": "Bird",
+    "emoji": "🐦",
+    "category": "Animals",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Most birds can fly because of their wings and light feathers.",
+      "Birds lay eggs.",
+      "Birds have a beak instead of teeth."
+    ]
+  },
+  {
+    "id": "boat",
+    "name": "Boat",
+    "emoji": "⛵",
+    "category": "Vehicles",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Boats float on water.",
+      "Sailboats use the wind to move.",
+      "Some boats are big enough to carry cars and trucks."
+    ]
+  },
+  {
+    "id": "book",
+    "name": "Book",
+    "emoji": "📚",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A book has pages full of stories or facts.",
+      "Reading books helps you learn new words.",
+      "A person who writes a book is called an author."
+    ]
+  },
+  {
+    "id": "bottle",
+    "name": "Bottle",
+    "emoji": "🧴",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A bottle holds water or other drinks.",
+      "Many bottles have a cap to keep the drink inside.",
+      "Drink water often to stay healthy."
+    ]
+  },
+  {
+    "id": "bus",
+    "name": "Bus",
+    "emoji": "🚌",
+    "category": "Vehicles",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A bus carries many people at once.",
+      "Many school buses are painted yellow so people can see them easily.",
+      "A bus driver follows a route with many stops."
+    ]
+  },
+  {
+    "id": "butterfly",
+    "name": "Butterfly",
+    "emoji": "🦋",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A butterfly starts life as a caterpillar.",
+      "Butterflies drink sweet nectar from flowers.",
+      "Butterfly wings are covered in tiny scales."
+    ]
+  },
+  {
+    "id": "cake",
+    "name": "Cake",
+    "emoji": "🍰",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Cakes are baked in an oven.",
+      "People often eat cake on birthdays.",
+      "Cakes are often made with flour, eggs, sugar and butter."
+    ]
+  },
+  {
+    "id": "car",
+    "name": "Car",
+    "emoji": "🚗",
+    "category": "Vehicles",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Most cars have four wheels.",
+      "Seat belts keep you safe in a car.",
+      "Many cars have an engine that makes them go."
+    ]
+  },
+  {
+    "id": "cat",
+    "name": "Cat",
+    "emoji": "🐱",
+    "category": "Animals",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Cats sleep for most of the day.",
+      "A cat's whiskers help it feel things around it.",
+      "Cats purr when they feel happy and calm."
+    ]
+  },
+  {
+    "id": "cattle",
+    "name": "Cow",
+    "emoji": "🐄",
+    "category": "Animals",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Cows give us milk.",
+      "Cows spend lots of time eating grass.",
+      "A baby cow is called a calf."
+    ]
+  },
+  {
+    "id": "chair",
+    "name": "Chair",
+    "emoji": "🪑",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "People sit on chairs.",
+      "Most chairs have four legs.",
+      "Some chairs can rock back and forth."
+    ]
+  },
+  {
+    "id": "chicken",
+    "name": "Chicken",
+    "emoji": "🐔",
+    "category": "Animals",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Hens lay eggs.",
+      "A baby chicken is called a chick.",
+      "Chickens have feathers and a beak."
+    ]
+  },
+  {
+    "id": "clock",
+    "name": "Clock",
+    "emoji": "⏰",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A clock tells us what time it is.",
+      "The short hand shows the hour.",
+      "A day has twenty-four hours."
+    ]
+  },
+  {
+    "id": "cookie",
+    "name": "Cookie",
+    "emoji": "🍪",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Cookies are small, sweet baked treats.",
+      "Many cookies have chocolate chips.",
+      "Cookies are baked in an oven."
+    ]
+  },
+  {
+    "id": "deer",
+    "name": "Deer",
+    "emoji": "🦌",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "A baby deer is called a fawn.",
+      "Many young fawns have white spots.",
+      "Male deer grow antlers, which fall off and grow back every year."
+    ]
+  },
+  {
+    "id": "dog",
+    "name": "Dog",
+    "emoji": "🐶",
+    "category": "Animals",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Dogs can smell much better than people.",
+      "Dogs wag their tails when they are excited.",
+      "Dogs have been friends with people for a very long time."
+    ]
+  },
+  {
+    "id": "doll",
+    "name": "Doll",
+    "emoji": "🎎",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A doll is a toy shaped like a person.",
+      "People have played with dolls for thousands of years.",
+      "Dolls can be made from cloth, plastic or wood."
+    ]
+  },
+  {
+    "id": "dolphin",
+    "name": "Dolphin",
+    "emoji": "🐬",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Dolphins are mammals, not fish.",
+      "Dolphins talk to each other with clicks and whistles.",
+      "Dolphins breathe air through a hole on top of their heads."
+    ]
+  },
+  {
+    "id": "doughnut",
+    "name": "Doughnut",
+    "emoji": "🍩",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Doughnuts are fried or baked sweet treats.",
+      "Many doughnuts have a hole in the middle.",
+      "Doughnuts can have icing and sprinkles."
+    ]
+  },
+  {
+    "id": "duck",
+    "name": "Duck",
+    "emoji": "🦆",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Ducks have webbed feet that help them swim.",
+      "A baby duck is called a duckling.",
+      "Duck feathers help keep water off their bodies."
+    ]
+  },
+  {
+    "id": "elephant",
+    "name": "Elephant",
+    "emoji": "🐘",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Elephants are the biggest animals that live on land.",
+      "An elephant uses its long trunk like a hand.",
+      "Elephants have very good memories."
+    ]
+  },
+  {
+    "id": "fish",
+    "name": "Fish",
+    "emoji": "🐟",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Fish breathe underwater using gills.",
+      "Most fish have scales and fins.",
+      "Fish swim by moving their tails."
+    ]
+  },
+  {
+    "id": "flower",
+    "name": "Flower",
+    "emoji": "🌸",
+    "category": "Nature",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Flowers can be many colours.",
+      "Bees visit flowers to drink sweet nectar.",
+      "Many flowers grow into fruits and seeds."
+    ]
+  },
+  {
+    "id": "fox",
+    "name": "Fox",
+    "emoji": "🦊",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Foxes have thick, bushy tails.",
+      "Foxes are very good at hearing small sounds.",
+      "A baby fox is called a kit."
+    ]
+  },
+  {
+    "id": "frog",
+    "name": "Frog",
+    "emoji": "🐸",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Frogs start life as tadpoles.",
+      "Frogs can jump far with their strong back legs.",
+      "Frogs catch bugs with their sticky tongues."
+    ]
+  },
+  {
+    "id": "giraffe",
+    "name": "Giraffe",
+    "emoji": "🦒",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Giraffes are the tallest animals in the world.",
+      "A giraffe's tongue is dark and very long.",
+      "Giraffes eat leaves from tall trees."
+    ]
+  },
+  {
+    "id": "goldfish",
+    "name": "Goldfish",
+    "emoji": "🐠",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Goldfish are often kept as pets in bowls and tanks.",
+      "Goldfish can be orange, white or even black.",
+      "Goldfish need clean water to stay healthy."
+    ]
+  },
+  {
+    "id": "hamburger",
+    "name": "Hamburger",
+    "emoji": "🍔",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A hamburger has a patty inside a round bun.",
+      "People add lettuce, tomato and cheese to burgers.",
+      "A burger is best with some veggies on the side."
+    ]
+  },
+  {
+    "id": "horse",
+    "name": "Horse",
+    "emoji": "🐴",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Horses can run very fast.",
+      "A baby horse is called a foal.",
+      "Horses can sleep standing up."
+    ]
+  },
+  {
+    "id": "kite",
+    "name": "Kite",
+    "emoji": "🪁",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Kites fly because the wind pushes them up.",
+      "A kite string keeps the kite connected to you.",
+      "Fly kites far away from power lines."
+    ]
+  },
+  {
+    "id": "ladybug",
+    "name": "Ladybug",
+    "emoji": "🐞",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Ladybugs are small beetles.",
+      "Many ladybugs are red with black spots.",
+      "Ladybugs eat tiny insects that harm plants."
+    ]
+  },
+  {
+    "id": "lamp",
+    "name": "Lamp",
+    "emoji": "💡",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A lamp gives light when it is dark.",
+      "Many lamps use a bulb to make light.",
+      "Turn off the lamp to save electricity."
+    ]
+  },
+  {
+    "id": "lion",
+    "name": "Lion",
+    "emoji": "🦁",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Lions live in groups called prides.",
+      "Male lions have a big fluffy mane.",
+      "A lion's roar can be heard from far away."
+    ]
+  },
+  {
+    "id": "monkey",
+    "name": "Monkey",
+    "emoji": "🐒",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Monkeys are good at climbing trees.",
+      "Many monkeys have long tails.",
+      "Monkeys eat fruit, leaves and insects."
+    ]
+  },
+  {
+    "id": "mug",
+    "name": "Mug",
+    "emoji": "☕",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A mug holds hot drinks like tea or milk.",
+      "Mugs have a handle so your hand stays cool.",
+      "Be careful, hot drinks can burn."
+    ]
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "emoji": "🍊",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Oranges are round and full of juice.",
+      "An orange has lots of vitamin C.",
+      "You can peel an orange and eat the juicy slices."
+    ]
+  },
+  {
+    "id": "owl",
+    "name": "Owl",
+    "emoji": "🦉",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Owls are active at night.",
+      "Owls can turn their heads very far around.",
+      "Owls fly almost without making a sound."
+    ]
+  },
+  {
+    "id": "panda",
+    "name": "Panda",
+    "emoji": "🐼",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Giant pandas eat mostly bamboo.",
+      "Pandas have black and white fur.",
+      "Baby pandas are tiny when they are born."
+    ]
+  },
+  {
+    "id": "parrot",
+    "name": "Parrot",
+    "emoji": "🦜",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Some parrots can copy human words.",
+      "Parrots have strong curved beaks.",
+      "Many parrots have bright, colourful feathers."
+    ]
+  },
+  {
+    "id": "penguin",
+    "name": "Penguin",
+    "emoji": "🐧",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Penguins are birds that cannot fly.",
+      "Penguins are great swimmers.",
+      "Many penguins live in cold places."
+    ]
+  },
+  {
+    "id": "pig",
+    "name": "Pig",
+    "emoji": "🐖",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Pigs have a great sense of smell.",
+      "A baby pig is called a piglet.",
+      "Pigs like to roll in mud to cool down."
+    ]
+  },
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "emoji": "🍕",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Pizza starts with a round, flat dough.",
+      "Cheese and tomato sauce are popular toppings.",
+      "Pizza is baked in a very hot oven."
+    ]
+  },
+  {
+    "id": "rabbit",
+    "name": "Rabbit",
+    "emoji": "🐇",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Rabbits have long ears and strong back legs.",
+      "Rabbits love to nibble carrots and leafy greens.",
+      "A baby rabbit is called a kit."
+    ]
+  },
+  {
+    "id": "sandwich",
+    "name": "Sandwich",
+    "emoji": "🥪",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A sandwich has fillings between slices of bread.",
+      "You can fill a sandwich with cheese, egg or veggies.",
+      "Sandwiches are named after the Earl of Sandwich."
+    ]
+  },
+  {
+    "id": "sheep",
+    "name": "Sheep",
+    "emoji": "🐑",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Sheep give us wool.",
+      "A baby sheep is called a lamb.",
+      "Sheep like to stay together in a flock."
+    ]
+  },
+  {
+    "id": "snail",
+    "name": "Snail",
+    "emoji": "🐌",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Snails carry their shell on their back.",
+      "Snails move very slowly.",
+      "Snails leave a shiny, slimy trail."
+    ]
+  },
+  {
+    "id": "spoon",
+    "name": "Spoon",
+    "emoji": "🥄",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "We use a spoon to eat soup and cereal.",
+      "Spoons can be made of metal, wood or plastic.",
+      "A spoon has a round bowl that holds food."
+    ]
+  },
+  {
+    "id": "squirrel",
+    "name": "Squirrel",
+    "emoji": "🐿️",
+    "category": "Animals",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Squirrels hide nuts to eat later.",
+      "Squirrels have bushy tails.",
+      "Squirrels are good at climbing trees."
+    ]
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberry",
+    "emoji": "🍓",
+    "category": "Food",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Strawberries have tiny seeds on the outside.",
+      "Strawberries are red and sweet.",
+      "Strawberries are great in smoothies and desserts."
+    ]
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "emoji": "🍽️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A table has a flat top and legs.",
+      "Families eat meals around a table.",
+      "You can do your homework on a table."
+    ]
+  },
+  {
+    "id": "teddy_bear",
+    "name": "Teddy bear",
+    "emoji": "🧸",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A teddy bear is a soft toy.",
+      "Teddy bears are named after a US president called Theodore Roosevelt.",
+      "Many children cuddle a teddy bear at bedtime."
+    ]
+  },
+  {
+    "id": "tiger",
+    "name": "Tiger",
+    "emoji": "🐯",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Tigers have orange fur with black stripes.",
+      "Every tiger has its own stripe pattern.",
+      "Tigers are the biggest wild cats."
+    ]
+  },
+  {
+    "id": "toothbrush",
+    "name": "Toothbrush",
+    "emoji": "🪥",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A toothbrush cleans your teeth.",
+      "Brush your teeth in the morning and at night.",
+      "Brushing should take about two minutes."
+    ]
+  },
+  {
+    "id": "toy",
+    "name": "Toy",
+    "emoji": "🧩",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Toys are made for playing and having fun.",
+      "Playing with toys helps you learn and use your imagination.",
+      "Toys come in all shapes and sizes."
+    ]
+  },
+  {
+    "id": "train",
+    "name": "Train",
+    "emoji": "🚆",
+    "category": "Vehicles",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A train runs on rails.",
+      "Trains can carry people or heavy goods.",
+      "Some trains are very fast."
+    ]
+  },
+  {
+    "id": "tree",
+    "name": "Tree",
+    "emoji": "🌳",
+    "category": "Nature",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Trees give us shade and fresh air.",
+      "Trees have roots that go into the ground.",
+      "Trees help clean the air by making oxygen."
+    ]
+  },
+  {
+    "id": "umbrella",
+    "name": "Umbrella",
+    "emoji": "☂️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "An umbrella keeps you dry in the rain.",
+      "Some umbrellas keep the hot sun off you too.",
+      "An umbrella folds up small when you are done."
+    ]
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "emoji": "🍉",
+    "category": "Food",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Watermelons are mostly water.",
+      "A watermelon is green on the outside and red inside.",
+      "Watermelons have black seeds."
+    ]
+  },
+  {
+    "id": "zebra",
+    "name": "Zebra",
+    "emoji": "🦓",
+    "category": "Animals",
+    "rarity": "rare",
+    "safe": true,
+    "facts": [
+      "Zebras have black and white stripes.",
+      "No two zebras have exactly the same stripes.",
+      "Zebras live in groups called herds."
+    ]
+  }
+]

@@ -38,6 +38,7 @@ dependencies:
   camera: ^0.12.2
   image: ^4.13.1
   sensors_plus: ^7.1.1
+  flutter_litert: ^4.2.0
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +65,7 @@ flutter:
   assets:
     - assets/models/poke_model.tflite
     - assets/models/labels.txt
+    - assets/data/cards.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

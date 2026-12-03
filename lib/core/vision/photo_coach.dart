@@ -146,7 +146,7 @@ class PhotoCoach {
           : (ratios[mid - 1] + ratios[mid]) / 2;
       worst = worst == null ? median : math.min(worst, median);
     }
-    return worst ?? 100.0;
+        return worst ?? 0.0;
   }
 
   static CoachResult _analyzeSync(String path) {
