@@ -8,6 +8,8 @@ import '../../core/content/card_library.dart';
 import '../../core/content/discovery.dart';
 import '../../core/ml/classifier.dart';
 import '../../core/vision/photo_coach.dart';
+import '../../core/voice/talking_buddy.dart';
+import 'result_panel.dart';
 
 class _GyroSample {
   final int t; // milliseconds
@@ -34,13 +36,13 @@ class _CameraScreenState extends State<CameraScreen>
   bool _analyzing = false;
   bool _busy = false;
 
-  // Model and content (Steps 10, 11)
+  // Model, content and voice (Steps 10, 11, 12)
   Classifier? _classifier;
   CardLibrary? _library;
   Discovery? _discovery;
-  int _selected = 0;
   bool _recognizing = false;
   int? _inferenceMs;
+  final TalkingBuddy _buddy = TalkingBuddy();
 
   final Stopwatch _clock = Stopwatch()..start();
   final List<_GyroSample> _gyro = [];
@@ -54,6 +56,7 @@ class _CameraScreenState extends State<CameraScreen>
     _startGyro();
     _initCamera();
     _loadModel();
+    _buddy.init();
   }
 
   Future<void> _loadModel() async {
@@ -145,6 +148,7 @@ class _CameraScreenState extends State<CameraScreen>
     if (state == AppLifecycleState.inactive) {
       _controller?.dispose();
       _controller = null;
+      _buddy.stop();
     } else if (state == AppLifecycleState.resumed && _controller == null) {
       _initCamera();
     }
@@ -156,6 +160,7 @@ class _CameraScreenState extends State<CameraScreen>
     _gyroSub?.cancel();
     _controller?.dispose();
     _classifier?.close();
+    _buddy.dispose();
     super.dispose();
   }
 
@@ -195,12 +200,12 @@ class _CameraScreenState extends State<CameraScreen>
   }
 
   void _retake() {
+    _buddy.stop();
     setState(() {
       _photo = null;
       _coach = null;
       _shake = null;
       _discovery = null;
-      _selected = 0;
       _recognizing = false;
       _analyzing = false;
     });
@@ -230,7 +235,6 @@ class _CameraScreenState extends State<CameraScreen>
       if (!mounted) return;
       setState(() {
         _discovery = DiscoverySafety.decide(preds, lib);
-        _selected = 0;
         _inferenceMs = sw.elapsedMilliseconds;
         _recognizing = false;
       });
@@ -301,10 +305,16 @@ class _CameraScreenState extends State<CameraScreen>
         ),
         if (showingResults)
           Expanded(
-            flex: 3,
+            flex: 4,
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-              child: _buildResults(),
+              child: ResultPanel(
+                key: ValueKey(_discovery),
+                discovery: _discovery!,
+                buddy: _buddy,
+                inferenceMs: _inferenceMs,
+                onRetake: _retake,
+              ),
             ),
           )
         else
@@ -391,120 +401,6 @@ class _CameraScreenState extends State<CameraScreen>
             child: const Text('Use it anyway'),
           ),
         ],
-      ],
-    );
-  }
-
-  Widget _buildResults() {
-    final d = _discovery!;
-    final theme = Theme.of(context);
-
-    // Debug line: raw guesses (we will hide it later)
-    final guesses = d.guesses
-        .map((p) => '${p.name} ${(p.confidence * 100).round()}%')
-        .join('  |  ');
-    final debugLine = Text(
-      'model ${_inferenceMs ?? 0} ms  |  $guesses',
-      textAlign: TextAlign.center,
-      style: theme.textTheme.bodySmall,
-    );
-
-    final retakeButton = ElevatedButton.icon(
-      onPressed: _retake,
-      icon: const Icon(Icons.replay),
-      label: const Text('Try another photo'),
-    );
-
-    if (d.mystery) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('\u2753', style: TextStyle(fontSize: 56)),
-          Text(
-            'Mystery find!',
-            style: theme.textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'I\u2019m not sure what this is yet. Try another photo!',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 8),
-          debugLine,
-          const SizedBox(height: 8),
-          retakeButton,
-        ],
-      );
-    }
-
-    final card = d.options[_selected];
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(card.emoji, style: const TextStyle(fontSize: 56)),
-        Text(
-          card.name,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium
-              ?.copyWith(fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
-          alignment: WrapAlignment.center,
-          children: [
-            Chip(label: Text(card.category)),
-            Chip(label: Text(card.rarityLabel)),
-          ],
-        ),
-        const SizedBox(height: 8),
-        if (!card.safe)
-          Text(
-            'Ask a grown-up about this one!',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          )
-        else if (card.facts.isEmpty)
-          Text(
-            'I\u2019m still learning about this one!',
-            textAlign: TextAlign.center,
-            style: theme.textTheme.titleMedium,
-          )
-        else
-          for (final f in card.facts)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 3),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text('\u2B50 '),
-                  Expanded(child: Text(f, style: theme.textTheme.titleMedium)),
-                ],
-              ),
-            ),
-        if (d.options.length > 1) ...[
-          const SizedBox(height: 12),
-          Text('Not right? Could it be\u2026', style: theme.textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Wrap(
-            spacing: 8,
-            alignment: WrapAlignment.center,
-            children: [
-              for (var i = 0; i < d.options.length; i++)
-                ChoiceChip(
-                  label: Text('${d.options[i].emoji} ${d.options[i].name}'),
-                  selected: i == _selected,
-                  onSelected: (_) => setState(() => _selected = i),
-                ),
-            ],
-          ),
-        ],
-        const SizedBox(height: 8),
-        debugLine,
-        const SizedBox(height: 8),
-        retakeButton,
       ],
     );
   }
