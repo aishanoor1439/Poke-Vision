@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import '../../core/content/card_library.dart';
 import '../../core/content/discovery.dart';
 import '../../core/voice/talking_buddy.dart';
+import 'collect_button.dart';
 
 class ResultPanel extends StatefulWidget {
   final Discovery discovery;
   final TalkingBuddy buddy;
   final int? inferenceMs;
   final VoidCallback onRetake;
+  final String photoPath;
+  final CardLibrary library;
 
   const ResultPanel({
     super.key,
@@ -15,6 +18,8 @@ class ResultPanel extends StatefulWidget {
     required this.buddy,
     required this.inferenceMs,
     required this.onRetake,
+    required this.photoPath,
+    required this.library,
   });
 
   @override
@@ -102,7 +107,16 @@ class _ResultPanelState extends State<ResultPanel> {
         _buildBuddyRow(),
         const SizedBox(height: 12),
         if (d.mystery) _buildMystery() else _buildCard(d.options[_selected]),
-        if (!d.mystery && d.options.length > 1) _buildChoices(d),
+                if (!d.mystery && d.options[_selected].safe)
+          Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: CollectButton(
+              key: ValueKey(d.options[_selected].id),
+              card: d.options[_selected],
+              photoPath: widget.photoPath,
+              library: widget.library,
+            ),
+          ),
         const SizedBox(height: 8),
         _buildDebugLine(d),
         const SizedBox(height: 8),

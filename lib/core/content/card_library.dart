@@ -69,4 +69,16 @@ class CardLibrary {
   /// Labels from the model that have no card (should be empty)
   List<String> missing(List<String> labels) =>
       labels.where((l) => !_cards.containsKey(l)).toList();
+
+  int get count => _cards.length;
+
+  /// All cards, sorted by category and name (for the collection book)
+  List<CardInfo> get all {
+    final list = _cards.values.toList();
+    list.sort((a, b) {
+      final c = a.category.compareTo(b.category);
+      return c != 0 ? c : a.name.compareTo(b.name);
+    });
+    return list;
+  }
 }

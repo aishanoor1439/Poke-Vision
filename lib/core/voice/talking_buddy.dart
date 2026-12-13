@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import '../data/app_db.dart';
 
 /// The Talking Buddy: reads text aloud with the phone's own voice
-/// (free, works offline).
+/// (free, works offline). Remembers if the sound was switched off.
 class TalkingBuddy {
   final FlutterTts _tts = FlutterTts();
   final ValueNotifier<bool> speaking = ValueNotifier<bool>(false);
@@ -12,6 +13,12 @@ class TalkingBuddy {
 
   void _setSpeaking(bool v) {
     if (!_disposed) speaking.value = v;
+  }
+
+  void _saveMuted() {
+    AppDb.instance
+        .setSetting('muted', muted.value ? '1' : '0')
+        .catchError((_) {});
   }
 
   Future<void> init() async {
@@ -31,6 +38,11 @@ class TalkingBuddy {
     } catch (e) {
       debugPrint('Talking Buddy could not start: $e');
     }
+    try {
+      final saved = await AppDb.instance.getSetting('muted');
+      if (!_disposed) muted.value = saved == '1';
+    } catch (_) {}
+    if (!_disposed) muted.addListener(_saveMuted);
   }
 
   Future<void> speak(String text) async {

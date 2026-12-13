@@ -317,6 +317,8 @@ class _CameraScreenState extends State<CameraScreen>
                 buddy: _buddy,
                 inferenceMs: _inferenceMs,
                 onRetake: _retake,
+                photoPath: _photo!.path,
+                library: _library!,
               ),
             ),
           )
