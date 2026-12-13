@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math' as math;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import '../../core/ml/classifier.dart';
 import '../../core/vision/photo_coach.dart';
 import '../../core/voice/talking_buddy.dart';
 import 'result_panel.dart';
+import 'robot_eyes_view.dart';
 
 class _GyroSample {
   final int t; // milliseconds
@@ -299,7 +299,10 @@ class _CameraScreenState extends State<CameraScreen>
             padding: const EdgeInsets.all(12),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(24),
-              child: Image.file(File(_photo!.path), fit: BoxFit.contain),
+              child: RobotEyesView(
+                key: ValueKey(_photo!.path),
+                path: _photo!.path,
+              ),
             ),
           ),
         ),
