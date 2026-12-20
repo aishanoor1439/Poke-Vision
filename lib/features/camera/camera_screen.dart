@@ -10,9 +10,11 @@ import '../../core/content/discovery.dart';
 import '../../core/ml/classifier.dart';
 import '../../core/routes.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/ui/app_images.dart';
 import '../../core/ui/buddy_face.dart';
 import '../../core/vision/photo_coach.dart';
 import '../../core/voice/talking_buddy.dart';
+import 'card_shuffle.dart';
 import 'result_panel.dart';
 import 'robot_eyes_view.dart';
 
@@ -34,12 +36,18 @@ class _CameraScreenState extends State<CameraScreen>
   // Hand-shake limit in rad/s (needs a gyroscope; phones without one show "n/a")
   static const double shakeThreshold = 0.35;
 
+  // The card shuffle plays for at least this long, so it never flashes by
+  static const int minScanMs = 2300;
+
   CameraController? _controller;
   String? _error;
   XFile? _photo;
   CoachResult? _coach;
   bool _analyzing = false;
   bool _busy = false;
+  int _scanStartMs = 0; // when the card shuffle started
+  int _scanId = 0; // changes on every new scan, so old results are ignored
+  bool _robotOn = false; // Robot eyes showing: hide the card, show only the outlines
 
   Classifier? _classifier;
   CardLibrary? _library;
@@ -186,6 +194,8 @@ class _CameraScreenState extends State<CameraScreen>
         _shake = shake;
         _discovery = null;
         _analyzing = true;
+        _scanStartMs = _clock.elapsedMilliseconds;
+        _scanId++;
       });
       final result = await PhotoCoach.analyze(file.path);
       if (!mounted) return;
@@ -209,6 +219,8 @@ class _CameraScreenState extends State<CameraScreen>
   void _retake() {
     _buddy.stop();
     setState(() {
+      _scanId++;
+      _robotOn = false;
       _photo = null;
       _coach = null;
       _shake = null;
@@ -237,19 +249,25 @@ class _CameraScreenState extends State<CameraScreen>
       );
       return;
     }
+    final scanId = _scanId;
     setState(() {
       _recognizing = true;
       _discovery = null;
     });
-    // let the spinner draw before the model starts working
+    // let the card shuffle draw before the model starts working
     await Future<void>.delayed(const Duration(milliseconds: 50));
     try {
       final sw = Stopwatch()..start();
       final preds = clf.classify(coach.rgb224);
       sw.stop();
-      if (!mounted) return;
+      if (!mounted || scanId != _scanId) return;
+      final decision = DiscoverySafety.decide(preds, lib);
+      // keep shuffling until the minimum time is up, then reveal
+      final wait = minScanMs - (_clock.elapsedMilliseconds - _scanStartMs);
+      if (wait > 0) await Future<void>.delayed(Duration(milliseconds: wait));
+      if (!mounted || scanId != _scanId) return;
       setState(() {
-        _discovery = DiscoverySafety.decide(preds, lib);
+        _discovery = decision;
         _inferenceMs = sw.elapsedMilliseconds;
         _recognizing = false;
       });
@@ -260,6 +278,11 @@ class _CameraScreenState extends State<CameraScreen>
         SnackBar(content: Text('Could not recognise: $e')),
       );
     }
+  }
+
+  void _useAnyway() {
+    _scanStartMs = _clock.elapsedMilliseconds;
+    _recognize();
   }
 
   // ---------------------------------------------------------------- UI
@@ -277,9 +300,41 @@ class _CameraScreenState extends State<CameraScreen>
                   ? RobotEyesView(
                       key: ValueKey(_photo!.path),
                       path: _photo!.path,
+                      onToggled: (on) {
+                        if (mounted) setState(() => _robotOn = on);
+                      },
                     )
                   : _buildCameraPreview(),
             ),
+            // card shuffle while the app is working it out
+            Positioned.fill(
+              child: Visibility(
+                visible: !_robotOn,
+                maintainState: true,
+                maintainAnimation: true,
+                child: _buildScanLayer(),
+              ),
+            ),
+            // the reveal: card in focus + "It's ...!" banner
+            if (_photo != null && _discovery != null)
+              Positioned.fill(
+                // kept alive (just hidden) so the card does not replay when
+                // Robot eyes is switched off again
+                child: Visibility(
+                  visible: !_robotOn,
+                  maintainState: true,
+                  maintainAnimation: true,
+                  child: ResultPanel(
+                    key: ValueKey(_discovery),
+                    discovery: _discovery!,
+                    buddy: _buddy,
+                    inferenceMs: _inferenceMs,
+                    onRetake: _retake,
+                    photoPath: _photo!.path,
+                    library: _library!,
+                  ),
+                ),
+              ),
             Positioned(top: 0, left: 0, right: 0, child: _buildTopBar()),
             _buildBottom(),
           ],
@@ -345,7 +400,7 @@ class _CameraScreenState extends State<CameraScreen>
                 ],
               ),
             ),
-            _roundButton(Icons.menu_book, () {
+            _roundImageButton(AppImages.pokeFolder, () {
               Navigator.pushNamed(context, AppRoutes.collection);
             }),
           ],
@@ -370,30 +425,52 @@ class _CameraScreenState extends State<CameraScreen>
     );
   }
 
-  Widget _buildBottom() {
-    if (_photo == null) return _buildShutter();
-    if (_discovery != null) {
-      final h = MediaQuery.of(context).size.height;
-      return Positioned(
-        left: 0,
-        right: 0,
-        bottom: 0,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: h * 0.64),
-          child: ResultPanel(
-            key: ValueKey(_discovery),
-            discovery: _discovery!,
-            buddy: _buddy,
-            inferenceMs: _inferenceMs,
-            onRetake: _retake,
-            photoPath: _photo!.path,
-            library: _library!,
+  Widget _buildScanLayer() {
+    final scanning =
+        _photo != null && _discovery == null && (_analyzing || _recognizing);
+    return IgnorePointer(
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 220),
+        layoutBuilder: (current, previous) => Stack(
+          fit: StackFit.expand,
+          children: [...previous, if (current != null) current],
+        ),
+        child: scanning
+            ? CardShuffleOverlay(
+                key: ValueKey('scan-$_scanId'),
+                library: _library,
+              )
+            : const SizedBox.shrink(key: ValueKey('idle')),
+      ),
+    );
+  }
+
+  Widget _roundImageButton(String asset, VoidCallback onTap) {
+    return Material(
+      color: Colors.black38,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Image.asset(asset, fit: BoxFit.contain),
           ),
         ),
-      );
+      ),
+    );
+  }
+
+  Widget _buildBottom() {
+    if (_photo == null) return _buildShutter();
+    if (_discovery != null || _analyzing || _recognizing) {
+      // the card shuffle / reveal covers the screen
+      return const Positioned(
+          left: 0, right: 0, bottom: 0, child: SizedBox.shrink());
     }
-    if (_analyzing) return _buildBusy('Checking your photo...');
-    if (_recognizing) return _buildBusy('Looking closely...');
     return _buildWarning();
   }
 
@@ -445,41 +522,6 @@ class _CameraScreenState extends State<CameraScreen>
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBusy(String text) {
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 0,
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 36),
-          child: Center(
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const SizedBox(
-                    width: 22,
-                    height: 22,
-                    child: CircularProgressIndicator(strokeWidth: 3),
-                  ),
-                  const SizedBox(width: 12),
-                  Text(text, style: Theme.of(context).textTheme.titleMedium),
-                ],
-              ),
-            ),
           ),
         ),
       ),
@@ -538,7 +580,7 @@ class _CameraScreenState extends State<CameraScreen>
               label: const Text('Try again'),
             ),
             TextButton(
-              onPressed: _recognize,
+              onPressed: _useAnyway,
               child: const Text('Use it anyway'),
             ),
           ],

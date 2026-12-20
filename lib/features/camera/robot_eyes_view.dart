@@ -5,7 +5,10 @@ import '../../core/vision/robot_eyes.dart';
 /// The photo (full screen) with a "Robot eyes" button that shows its outlines.
 class RobotEyesView extends StatefulWidget {
   final String path;
-  const RobotEyesView({super.key, required this.path});
+
+  /// Called when the person switches Robot eyes on (true) or off (false)
+  final ValueChanged<bool>? onToggled;
+  const RobotEyesView({super.key, required this.path, this.onToggled});
 
   @override
   State<RobotEyesView> createState() => _RobotEyesViewState();
@@ -19,10 +22,12 @@ class _RobotEyesViewState extends State<RobotEyesView> {
   Future<void> _toggle() async {
     if (_on) {
       setState(() => _on = false);
+      widget.onToggled?.call(false);
       return;
     }
     if (_result != null) {
       setState(() => _on = true);
+      widget.onToggled?.call(true);
       return;
     }
     setState(() => _loading = true);
@@ -34,6 +39,7 @@ class _RobotEyesViewState extends State<RobotEyesView> {
         _on = true;
         _loading = false;
       });
+      widget.onToggled?.call(true);
     } catch (e) {
       if (!mounted) return;
       setState(() => _loading = false);

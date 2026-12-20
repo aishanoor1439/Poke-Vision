@@ -70,6 +70,12 @@ flutter:
     - assets/models/poke_model.tflite
     - assets/models/labels.txt
     - assets/data/cards.json
+    - assets/images/title.png
+    - assets/images/sub_title.png
+    - assets/images/poke_ball.png
+    - assets/images/poke_folder.png
+    - assets/images/ash_pikachu.png
+    - assets/images/squirtle.png
 
   # To add assets to your application, add an assets section, like this:
   # assets:
