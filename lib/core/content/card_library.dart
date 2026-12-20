@@ -70,11 +70,11 @@ class CardLibrary {
   List<String> missing(List<String> labels) =>
       labels.where((l) => !_cards.containsKey(l)).toList();
 
-  int get count => _cards.length;
+  int get count => _cards.values.where((c) => c.safe).length;
 
   /// All cards, sorted by category and name (for the collection book)
   List<CardInfo> get all {
-    final list = _cards.values.toList();
+    final list = _cards.values.where((c) => c.safe).toList();
     list.sort((a, b) {
       final c = a.category.compareTo(b.category);
       return c != 0 ? c : a.name.compareTo(b.name);

@@ -91,6 +91,19 @@
     ]
   },
   {
+    "id": "bed",
+    "name": "Bed",
+    "emoji": "🛏️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A bed is where we sleep at night.",
+      "Sleeping well helps your body grow and your brain rest.",
+      "A bed usually has a mattress, a pillow and a blanket."
+    ]
+  },
+  {
     "id": "bee",
     "name": "Bee",
     "emoji": "🐝",
@@ -169,6 +182,45 @@
     ]
   },
   {
+    "id": "bowl",
+    "name": "Bowl",
+    "emoji": "🥣",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A bowl is a round, deep dish for soup, cereal or fruit.",
+      "Bowls are deep so the food does not fall out.",
+      "Bowls can be made of clay, glass, wood or plastic."
+    ]
+  },
+  {
+    "id": "bread",
+    "name": "Bread",
+    "emoji": "🍞",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Bread is made from flour, water and yeast.",
+      "Dough rises because yeast makes tiny bubbles of gas.",
+      "People all over the world eat bread."
+    ]
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "emoji": "🥦",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Broccoli looks like a tiny tree.",
+      "Broccoli is a green vegetable full of vitamins.",
+      "You eat the little tree tops, called florets."
+    ]
+  },
+  {
     "id": "bus",
     "name": "Bus",
     "emoji": "🚌",
@@ -208,6 +260,32 @@
     ]
   },
   {
+    "id": "calculator",
+    "name": "Calculator",
+    "emoji": "🔢",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A calculator helps you do maths quickly.",
+      "It has buttons with numbers and signs like plus and minus.",
+      "Many calculators work with a small battery or with sunlight."
+    ]
+  },
+  {
+    "id": "candle",
+    "name": "Candle",
+    "emoji": "🕯️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A candle gives light with a small flame.",
+      "Candles are made of wax with a string in the middle called a wick.",
+      "Only a grown-up should light a candle."
+    ]
+  },
+  {
     "id": "car",
     "name": "Car",
     "emoji": "🚗",
@@ -218,6 +296,19 @@
       "Most cars have four wheels.",
       "Seat belts keep you safe in a car.",
       "Many cars have an engine that makes them go."
+    ]
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "emoji": "🥕",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Carrots grow under the ground.",
+      "Carrots are often orange, but they can also be purple or yellow.",
+      "Rabbits love to nibble carrots."
     ]
   },
   {
@@ -286,6 +377,45 @@
     ]
   },
   {
+    "id": "computer_keyboard",
+    "name": "Keyboard",
+    "emoji": "⌨️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A keyboard has keys for letters and numbers.",
+      "You press the keys to type words on a computer.",
+      "Most keyboards have the letters in the same order, called QWERTY."
+    ]
+  },
+  {
+    "id": "computer_monitor",
+    "name": "Computer screen",
+    "emoji": "🖥️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A computer screen shows pictures and words from the computer.",
+      "A screen is also called a monitor.",
+      "A desktop computer has a screen, a keyboard and a mouse."
+    ]
+  },
+  {
+    "id": "computer_mouse",
+    "name": "Computer mouse",
+    "emoji": "🖱️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A computer mouse moves the little arrow on the screen.",
+      "You click its buttons to open things.",
+      "Many mice have a cable that looks like a tail."
+    ]
+  },
+  {
     "id": "cookie",
     "name": "Cookie",
     "emoji": "🍪",
@@ -299,6 +429,32 @@
     ]
   },
   {
+    "id": "couch",
+    "name": "Couch",
+    "emoji": "🛋️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A couch is a long, soft seat for many people.",
+      "Families sit on the couch to read or watch TV.",
+      "Couches have soft cushions."
+    ]
+  },
+  {
+    "id": "cupboard",
+    "name": "Cupboard",
+    "emoji": "🗃️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A cupboard is a closed box with doors for keeping things.",
+      "Cupboards can hold plates, clothes or books.",
+      "Close the doors so nobody bumps into them."
+    ]
+  },
+  {
     "id": "deer",
     "name": "Deer",
     "emoji": "🦌",
@@ -309,6 +465,19 @@
       "A baby deer is called a fawn.",
       "Many young fawns have white spots.",
       "Male deer grow antlers, which fall off and grow back every year."
+    ]
+  },
+  {
+    "id": "desk",
+    "name": "Desk",
+    "emoji": "🗒️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A desk is a table for reading, writing and working.",
+      "Many desks have drawers for pens and papers.",
+      "Students do their homework at a desk."
     ]
   },
   {
@@ -351,6 +520,19 @@
     ]
   },
   {
+    "id": "door",
+    "name": "Door",
+    "emoji": "🚪",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A door opens and closes to let you in and out.",
+      "Doors have handles or knobs to open them.",
+      "Be careful with your fingers when you close a door."
+    ]
+  },
+  {
     "id": "doughnut",
     "name": "Doughnut",
     "emoji": "🍩",
@@ -390,6 +572,32 @@
     ]
   },
   {
+    "id": "fan",
+    "name": "Fan",
+    "emoji": "🌀",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A fan moves the air to keep you cool.",
+      "Fan blades spin round and round.",
+      "Never touch the blades while the fan is on."
+    ]
+  },
+  {
+    "id": "filing_cabinet",
+    "name": "Filing cabinet",
+    "emoji": "🗄️",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A filing cabinet keeps papers and files tidy.",
+      "It has drawers that slide open.",
+      "Offices and schools use filing cabinets."
+    ]
+  },
+  {
     "id": "fish",
     "name": "Fish",
     "emoji": "🐟",
@@ -413,6 +621,32 @@
       "Flowers can be many colours.",
       "Bees visit flowers to drink sweet nectar.",
       "Many flowers grow into fruits and seeds."
+    ]
+  },
+  {
+    "id": "footwear",
+    "name": "Shoes",
+    "emoji": "👟",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Shoes protect your feet.",
+      "Sandals, boots and sneakers are all kinds of shoes.",
+      "Shoes come in pairs, one for each foot."
+    ]
+  },
+  {
+    "id": "fork",
+    "name": "Fork",
+    "emoji": "🍴",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A fork has prongs to pick up food.",
+      "Many forks have four prongs.",
+      "We use a fork to eat pasta and salad."
     ]
   },
   {
@@ -468,6 +702,19 @@
     ]
   },
   {
+    "id": "guitar",
+    "name": "Guitar",
+    "emoji": "🎸",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A guitar makes music with strings.",
+      "Most guitars have six strings.",
+      "You strum or pluck the strings with your fingers."
+    ]
+  },
+  {
     "id": "hamburger",
     "name": "Hamburger",
     "emoji": "🍔",
@@ -478,6 +725,58 @@
       "A hamburger has a patty inside a round bun.",
       "People add lettuce, tomato and cheese to burgers.",
       "A burger is best with some veggies on the side."
+    ]
+  },
+  {
+    "id": "handbag",
+    "name": "Handbag",
+    "emoji": "👜",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A handbag carries small things like keys and a wallet.",
+      "Handbags can have a handle or a long strap.",
+      "People take a handbag when they go out."
+    ]
+  },
+  {
+    "id": "hat",
+    "name": "Hat",
+    "emoji": "🧢",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A hat sits on your head.",
+      "Hats can keep you warm or protect you from the sun.",
+      "There are many kinds of hats, like caps and sun hats."
+    ]
+  },
+  {
+    "id": "headphones",
+    "name": "Headphones",
+    "emoji": "🎧",
+    "category": "Home",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Headphones let you listen to sound without disturbing others.",
+      "You wear them over or in your ears.",
+      "Keep the volume low to protect your ears."
+    ]
+  },
+  {
+    "id": "helicopter",
+    "name": "Helicopter",
+    "emoji": "🚁",
+    "category": "Vehicles",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A helicopter has big blades on top that spin round.",
+      "Helicopters can take off straight up.",
+      "A helicopter can stay in one place in the air."
     ]
   },
   {
@@ -507,6 +806,19 @@
     ]
   },
   {
+    "id": "knife",
+    "name": "Knife",
+    "emoji": "⚠️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": false,
+    "facts": [
+      "A knife is a sharp tool that grown-ups use to cut food.",
+      "Knives can hurt you, so never touch one without a grown-up.",
+      "If you find a knife, tell a grown-up."
+    ]
+  },
+  {
     "id": "ladybug",
     "name": "Ladybug",
     "emoji": "🐞",
@@ -533,6 +845,45 @@
     ]
   },
   {
+    "id": "laptop",
+    "name": "Laptop",
+    "emoji": "💻",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A laptop is a computer you can carry around.",
+      "A laptop folds shut like a book.",
+      "A laptop works on a battery when it is not plugged in."
+    ]
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "emoji": "🍋",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Lemons are yellow and sour.",
+      "Lemon juice is used to make lemonade.",
+      "Lemons grow on trees."
+    ]
+  },
+  {
+    "id": "light_switch",
+    "name": "Light switch",
+    "emoji": "🔘",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A light switch turns a light on and off.",
+      "You flip it up or down to change it.",
+      "Ask a grown-up before touching switches with wet hands."
+    ]
+  },
+  {
     "id": "lion",
     "name": "Lion",
     "emoji": "🦁",
@@ -546,6 +897,19 @@
     ]
   },
   {
+    "id": "mobile_phone",
+    "name": "Mobile phone",
+    "emoji": "📱",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A mobile phone lets you call people far away.",
+      "Phones can also take photos and send messages.",
+      "Take screen breaks to rest your eyes."
+    ]
+  },
+  {
     "id": "monkey",
     "name": "Monkey",
     "emoji": "🐒",
@@ -556,6 +920,19 @@
       "Monkeys are good at climbing trees.",
       "Many monkeys have long tails.",
       "Monkeys eat fruit, leaves and insects."
+    ]
+  },
+  {
+    "id": "motorcycle",
+    "name": "Motorcycle",
+    "emoji": "🏍️",
+    "category": "Vehicles",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A motorcycle has two wheels and an engine.",
+      "Riders wear helmets to stay safe.",
+      "Motorcycles can go much faster than bicycles."
     ]
   },
   {
@@ -624,6 +1001,45 @@
     ]
   },
   {
+    "id": "pear",
+    "name": "Pear",
+    "emoji": "🍐",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Pears are sweet, juicy fruits.",
+      "A pear is wide at the bottom and thin at the top.",
+      "Pears grow on trees."
+    ]
+  },
+  {
+    "id": "pen",
+    "name": "Pen",
+    "emoji": "🖊️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A pen writes with ink.",
+      "You can use a pen to write and draw.",
+      "Put the cap back on so the ink does not dry out."
+    ]
+  },
+  {
+    "id": "pencil_case",
+    "name": "Pencil case",
+    "emoji": "✏️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A pencil case holds pens, pencils and erasers.",
+      "Students carry it in their school bag.",
+      "Keeping your pencils together stops you losing them."
+    ]
+  },
+  {
     "id": "penguin",
     "name": "Penguin",
     "emoji": "🐧",
@@ -634,6 +1050,19 @@
       "Penguins are birds that cannot fly.",
       "Penguins are great swimmers.",
       "Many penguins live in cold places."
+    ]
+  },
+  {
+    "id": "piano",
+    "name": "Piano",
+    "emoji": "🎹",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A piano has black and white keys.",
+      "Pressing a key makes a little hammer hit a string.",
+      "A piano has 88 keys."
     ]
   },
   {
@@ -650,6 +1079,32 @@
     ]
   },
   {
+    "id": "pillow",
+    "name": "Pillow",
+    "emoji": "😴",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A pillow is soft and makes your head comfortable in bed.",
+      "Pillows are filled with soft things like feathers or foam.",
+      "A good pillow helps you sleep well."
+    ]
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple",
+    "emoji": "🍍",
+    "category": "Food",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "Pineapples have spiky skin and a leafy crown.",
+      "Pineapples grow on the ground, not on trees.",
+      "A pineapple tastes sweet and a little sour."
+    ]
+  },
+  {
     "id": "pizza",
     "name": "Pizza",
     "emoji": "🍕",
@@ -660,6 +1115,32 @@
       "Pizza starts with a round, flat dough.",
       "Cheese and tomato sauce are popular toppings.",
       "Pizza is baked in a very hot oven."
+    ]
+  },
+  {
+    "id": "plate",
+    "name": "Plate",
+    "emoji": "🍛",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A plate is a flat dish for food.",
+      "Plates can be round, square or oval.",
+      "We wash plates after a meal."
+    ]
+  },
+  {
+    "id": "printer",
+    "name": "Printer",
+    "emoji": "🖨️",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A printer puts words and pictures from a computer onto paper.",
+      "Printers use ink or toner.",
+      "Some printers can also copy and scan papers."
     ]
   },
   {
@@ -676,6 +1157,19 @@
     ]
   },
   {
+    "id": "remote_control",
+    "name": "Remote control",
+    "emoji": "🎛️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A remote control lets you change things from far away.",
+      "You can use it to change the channel on a TV.",
+      "Remote controls use batteries."
+    ]
+  },
+  {
     "id": "sandwich",
     "name": "Sandwich",
     "emoji": "🥪",
@@ -689,6 +1183,19 @@
     ]
   },
   {
+    "id": "scissors",
+    "name": "Scissors",
+    "emoji": "⚠️",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": false,
+    "facts": [
+      "Scissors cut paper and cloth.",
+      "Children should only use safety scissors.",
+      "Always ask a grown-up before using scissors."
+    ]
+  },
+  {
     "id": "sheep",
     "name": "Sheep",
     "emoji": "🐑",
@@ -699,6 +1206,32 @@
       "Sheep give us wool.",
       "A baby sheep is called a lamb.",
       "Sheep like to stay together in a flock."
+    ]
+  },
+  {
+    "id": "shelf",
+    "name": "Shelf",
+    "emoji": "📦",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A shelf is a flat board on a wall or in a cupboard.",
+      "Shelves hold books, toys and other things.",
+      "Put heavy things on the lower shelves."
+    ]
+  },
+  {
+    "id": "skateboard",
+    "name": "Skateboard",
+    "emoji": "🛹",
+    "category": "Toys & School",
+    "rarity": "uncommon",
+    "safe": true,
+    "facts": [
+      "A skateboard is a board with four small wheels.",
+      "You push with one foot to make it roll.",
+      "Skaters wear a helmet to stay safe."
     ]
   },
   {
@@ -754,6 +1287,19 @@
     ]
   },
   {
+    "id": "sunglasses",
+    "name": "Sunglasses",
+    "emoji": "🕶️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Sunglasses protect your eyes from bright sunlight.",
+      "Never look straight at the sun, even with sunglasses.",
+      "Sunglasses have dark glass or plastic lenses."
+    ]
+  },
+  {
     "id": "table",
     "name": "Table",
     "emoji": "🍽️",
@@ -780,6 +1326,32 @@
     ]
   },
   {
+    "id": "telephone",
+    "name": "Telephone",
+    "emoji": "☎️",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A telephone lets you talk to someone far away.",
+      "Old telephones had a cord and a dial.",
+      "Today most people use mobile phones."
+    ]
+  },
+  {
+    "id": "television",
+    "name": "Television",
+    "emoji": "📺",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A television shows moving pictures and sounds.",
+      "Many programmes on TV are made for children.",
+      "Take a break from the screen to rest your eyes."
+    ]
+  },
+  {
     "id": "tiger",
     "name": "Tiger",
     "emoji": "🐯",
@@ -793,6 +1365,19 @@
     ]
   },
   {
+    "id": "tomato",
+    "name": "Tomato",
+    "emoji": "🍅",
+    "category": "Food",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "Tomatoes are red when they are ripe.",
+      "A tomato is really a fruit, but we cook it like a vegetable.",
+      "Ketchup is made from tomatoes."
+    ]
+  },
+  {
     "id": "toothbrush",
     "name": "Toothbrush",
     "emoji": "🪥",
@@ -803,6 +1388,19 @@
       "A toothbrush cleans your teeth.",
       "Brush your teeth in the morning and at night.",
       "Brushing should take about two minutes."
+    ]
+  },
+  {
+    "id": "towel",
+    "name": "Towel",
+    "emoji": "🛁",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A towel dries you after a bath or a swim.",
+      "Towels are soft and soak up water.",
+      "Hang your towel up so it can dry."
     ]
   },
   {
@@ -845,6 +1443,19 @@
     ]
   },
   {
+    "id": "truck",
+    "name": "Truck",
+    "emoji": "🚚",
+    "category": "Vehicles",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A truck carries heavy things.",
+      "Trucks have big wheels and strong engines.",
+      "Some trucks carry goods from factories to shops."
+    ]
+  },
+  {
     "id": "umbrella",
     "name": "Umbrella",
     "emoji": "☂️",
@@ -858,6 +1469,32 @@
     ]
   },
   {
+    "id": "vase",
+    "name": "Vase",
+    "emoji": "🏺",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A vase holds flowers and water.",
+      "Vases can be made of glass or clay.",
+      "Flowers in a vase make a room look pretty."
+    ]
+  },
+  {
+    "id": "watch",
+    "name": "Watch",
+    "emoji": "⌚",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A watch tells the time on your wrist.",
+      "Some watches have hands and some show numbers.",
+      "Smart watches can even count your steps."
+    ]
+  },
+  {
     "id": "watermelon",
     "name": "Watermelon",
     "emoji": "🍉",
@@ -868,6 +1505,32 @@
       "Watermelons are mostly water.",
       "A watermelon is green on the outside and red inside.",
       "Watermelons have black seeds."
+    ]
+  },
+  {
+    "id": "whiteboard",
+    "name": "Whiteboard",
+    "emoji": "📝",
+    "category": "Toys & School",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A whiteboard is a smooth white board you can write on.",
+      "Teachers use markers to write on it.",
+      "You can wipe it clean with an eraser."
+    ]
+  },
+  {
+    "id": "window",
+    "name": "Window",
+    "emoji": "🪟",
+    "category": "Home",
+    "rarity": "common",
+    "safe": true,
+    "facts": [
+      "A window lets light into a room.",
+      "You can look outside through a window.",
+      "Never lean on a window."
     ]
   },
   {
