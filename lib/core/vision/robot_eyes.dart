@@ -6,16 +6,11 @@ import 'package:image/image.dart' as img;
 
 class RobotEyesResult {
   final Uint8List sobel; // PNG bytes
-  final Uint8List canny; // PNG bytes
-  const RobotEyesResult(this.sobel, this.canny);
+  const RobotEyesResult(this.sobel);
 }
 
-class _Grad {
-  final List<double> gx, gy, mag;
-  const _Grad(this.gx, this.gy, this.mag);
-}
-
-/// "Robot eyes": shows the photo as a robot sees it, as glowing edges (Lab 9).
+/// "Robot eyes": shows the photo as a robot sees it, as glowing outlines
+/// (Gaussian filter + Sobel edge detection, Lab 9).
 class RobotEyes {
   static const int size = 384;
   static const List<int> _bg = [8, 12, 35]; // dark navy
@@ -44,10 +39,10 @@ class RobotEyes {
     for (final p in small) {
       lum[k++] = 0.299 * p.r + 0.587 * p.g + 0.114 * p.b;
     }
-    return RobotEyesResult(_sobelPng(lum, size), _cannyPng(lum, size));
+    return RobotEyesResult(_sobelPng(lum, size));
   }
 
-  // ---------- Gaussian filter (denoise) ----------
+  // Gaussian filter (removes noise)
   static List<double> _gauss(List<double> src, int n, double sigma) {
     final r = (sigma * 3).ceil();
     final kern = List<double>.generate(2 * r + 1, (i) {
@@ -83,10 +78,13 @@ class RobotEyes {
     return out;
   }
 
-  // ---------- Sobel gradient ----------
-  static _Grad _sobel(List<double> a, int n) {
-    final gx = List<double>.filled(n * n, 0);
-    final gy = List<double>.filled(n * n, 0);
+  static double _percentile(List<double> v, double p) {
+    final s = List<double>.from(v)..sort();
+    return s[(p * (s.length - 1)).round()];
+  }
+
+  static Uint8List _sobelPng(List<double> lum, int n) {
+    final a = _gauss(lum, n, 1.2);
     final mag = List<double>.filled(n * n, 0);
     for (var y = 1; y < n - 1; y++) {
       for (var x = 1; x < n - 1; x++) {
@@ -96,25 +94,20 @@ class RobotEyes {
         final bl = a[i + n - 1], bc = a[i + n], br = a[i + n + 1];
         final dx = (tr + 2 * mr + br) - (tl + 2 * ml + bl);
         final dy = (bl + 2 * bc + br) - (tl + 2 * tc + tr);
-        gx[i] = dx;
-        gy[i] = dy;
         mag[i] = math.sqrt(dx * dx + dy * dy);
       }
     }
-    return _Grad(gx, gy, mag);
-  }
+    var scale = _percentile(mag, 0.99);
+    if (scale <= 0) scale = 1.0;
 
-  static double _percentile(List<double> v, double p) {
-    final s = List<double>.from(v)..sort();
-    return s[(p * (s.length - 1)).round()];
-  }
-
-  // ---------- painting ----------
-  static Uint8List _paint(int n, double Function(int) level) {
     final out = img.Image(width: n, height: n);
     for (var y = 0; y < n; y++) {
       for (var x = 0; x < n; x++) {
-        final t = level(y * n + x).clamp(0.0, 1.0).toDouble();
+        final t = math
+            .pow(mag[y * n + x] / scale, 0.8)
+            .toDouble()
+            .clamp(0.0, 1.0)
+            .toDouble();
         out.setPixelRgb(
           x,
           y,
@@ -125,85 +118,5 @@ class RobotEyes {
       }
     }
     return Uint8List.fromList(img.encodePng(out));
-  }
-
-  // ---------- Sobel view: soft glowing edges ----------
-  static Uint8List _sobelPng(List<double> lum, int n) {
-    final grad = _sobel(_gauss(lum, n, 1.2), n);
-    var scale = _percentile(grad.mag, 0.99);
-    if (scale <= 0) scale = 1.0;
-    return _paint(n, (i) => math.pow(grad.mag[i] / scale, 0.8).toDouble());
-  }
-
-  // ---------- Canny view: thin clean lines ----------
-  static Uint8List _cannyPng(List<double> lum, int n) {
-    final grad = _sobel(_gauss(lum, n, 1.4), n);
-    final mag = grad.mag;
-
-    // non-maximum suppression: keep only the ridge of each edge
-    final nms = List<double>.filled(n * n, 0);
-    for (var y = 1; y < n - 1; y++) {
-      for (var x = 1; x < n - 1; x++) {
-        final i = y * n + x;
-        final m = mag[i];
-        if (m == 0) continue;
-        var ang = math.atan2(grad.gy[i], grad.gx[i]) * 180 / math.pi;
-        if (ang < 0) ang += 180;
-        double m1, m2;
-        if (ang < 22.5 || ang >= 157.5) {
-          m1 = mag[i - 1];
-          m2 = mag[i + 1];
-        } else if (ang < 67.5) {
-          m1 = mag[i - n - 1];
-          m2 = mag[i + n + 1];
-        } else if (ang < 112.5) {
-          m1 = mag[i - n];
-          m2 = mag[i + n];
-        } else {
-          m1 = mag[i - n + 1];
-          m2 = mag[i + n - 1];
-        }
-        if (m >= m1 && m >= m2) nms[i] = m;
-      }
-    }
-
-    // double threshold + hysteresis: strong edges, plus weak ones connected to them
-    final high = _percentile(mag, 0.92);
-    final low = 0.45 * high;
-    final edge = Uint8List(n * n);
-    final stack = <int>[];
-    for (var i = 0; i < n * n; i++) {
-      if (nms[i] >= high && nms[i] > 0) {
-        edge[i] = 1;
-        stack.add(i);
-      }
-    }
-    while (stack.isNotEmpty) {
-      final i = stack.removeLast();
-      final y = i ~/ n, x = i % n;
-      for (var dy = -1; dy <= 1; dy++) {
-        for (var dx = -1; dx <= 1; dx++) {
-          final yy = y + dy, xx = x + dx;
-          if (yy <= 0 || yy >= n - 1 || xx <= 0 || xx >= n - 1) continue;
-          final j = yy * n + xx;
-          if (edge[j] == 0 && nms[j] >= low && nms[j] > 0) {
-            edge[j] = 1;
-            stack.add(j);
-          }
-        }
-      }
-    }
-
-    // make the thin lines a little bolder so they are easy to see on a phone
-    final shown = Uint8List.fromList(edge);
-    for (var y = 0; y < n - 1; y++) {
-      for (var x = 0; x < n - 1; x++) {
-        if (edge[y * n + x] == 1) {
-          shown[y * n + x + 1] = 1;
-          shown[(y + 1) * n + x] = 1;
-        }
-      }
-    }
-    return _paint(n, (i) => shown[i].toDouble());
   }
 }

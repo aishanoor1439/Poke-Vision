@@ -2,10 +2,15 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+import '../../core/app_config.dart';
 import '../../core/content/card_library.dart';
 import '../../core/content/discovery.dart';
 import '../../core/ml/classifier.dart';
+import '../../core/routes.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/ui/buddy_face.dart';
 import '../../core/vision/photo_coach.dart';
 import '../../core/voice/talking_buddy.dart';
 import 'result_panel.dart';
@@ -36,7 +41,6 @@ class _CameraScreenState extends State<CameraScreen>
   bool _analyzing = false;
   bool _busy = false;
 
-  // Model, content and voice (Steps 10, 11, 12)
   Classifier? _classifier;
   CardLibrary? _library;
   Discovery? _discovery;
@@ -48,6 +52,8 @@ class _CameraScreenState extends State<CameraScreen>
   final List<_GyroSample> _gyro = [];
   StreamSubscription<GyroscopeEvent>? _gyroSub;
   double? _shake;
+
+  bool get _shaky => _shake != null && _shake! > shakeThreshold;
 
   @override
   void initState() {
@@ -97,7 +103,7 @@ class _CameraScreenState extends State<CameraScreen>
         cancelOnError: true,
       );
     } catch (_) {
-      // No gyroscope on this phone: shake will show "n/a" and is ignored
+      // No gyroscope on this phone: shake is ignored
     }
   }
 
@@ -182,12 +188,13 @@ class _CameraScreenState extends State<CameraScreen>
         _analyzing = true;
       });
       final result = await PhotoCoach.analyze(file.path);
-      if (mounted) {
-        setState(() {
-          _coach = result;
-          _analyzing = false;
-        });
-      }
+      if (!mounted) return;
+      setState(() {
+        _coach = result;
+        _analyzing = false;
+      });
+      // a good photo is recognised straight away, like in the video
+      if (result.isGood && !_shaky) unawaited(_recognize());
     } on CameraException catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -211,6 +218,14 @@ class _CameraScreenState extends State<CameraScreen>
     });
   }
 
+  void _onClose() {
+    if (_photo != null) {
+      _retake();
+    } else {
+      Navigator.pop(context);
+    }
+  }
+
   Future<void> _recognize() async {
     final coach = _coach;
     final clf = _classifier;
@@ -218,7 +233,7 @@ class _CameraScreenState extends State<CameraScreen>
     if (coach == null || coach.rgb224.isEmpty) return;
     if (clf == null || lib == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('The model is not ready yet, try again.')),
+        const SnackBar(content: Text('Getting ready, try again in a moment.')),
       );
       return;
     }
@@ -247,185 +262,314 @@ class _CameraScreenState extends State<CameraScreen>
     }
   }
 
+  // ---------------------------------------------------------------- UI
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Find something!')),
-      body: SafeArea(
-        child: _photo != null
-            ? _buildPreview()
-            : _error != null
-                ? _buildError()
-                : _buildCamera(),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: _photo != null
+                  ? RobotEyesView(
+                      key: ValueKey(_photo!.path),
+                      path: _photo!.path,
+                    )
+                  : _buildCameraPreview(),
+            ),
+            Positioned(top: 0, left: 0, right: 0, child: _buildTopBar()),
+            _buildBottom(),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _buildCamera() {
+  Widget _buildCameraPreview() {
+    if (_error != null) return _buildError();
     final c = _controller;
     if (c == null || !c.value.isInitialized) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator(color: Colors.white));
     }
-    return Column(
-      children: [
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: Center(child: CameraPreview(c)),
-            ),
+    final ps = c.value.previewSize;
+    if (ps == null) return CameraPreview(c);
+    return ClipRect(
+      child: SizedBox.expand(
+        child: FittedBox(
+          fit: BoxFit.cover,
+          child: SizedBox(
+            width: ps.height,
+            height: ps.width,
+            child: CameraPreview(c),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 4, 24, 20),
-          child: ElevatedButton.icon(
-            onPressed: _busy ? null : _takePhoto,
-            icon: const Icon(Icons.camera_alt),
-            label: const Text('Take a photo!'),
-          ),
-        ),
-      ],
+      ),
     );
   }
 
-  Widget _buildPreview() {
-    final showingResults = _discovery != null;
-    return Column(
-      children: [
-        Expanded(
-          flex: showingResults ? 2 : 1,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(24),
-              child: RobotEyesView(
-                key: ValueKey(_photo!.path),
-                path: _photo!.path,
+  Widget _buildTopBar() {
+    const shadow = [Shadow(blurRadius: 6, color: Colors.black54)];
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _roundButton(Icons.close, _onClose),
+            const Expanded(
+              child: Column(
+                children: [
+                  Text(
+                    'Poke\u2019Vision',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.w900,
+                      shadows: shadow,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'What is that?',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      shadows: shadow,
+                    ),
+                  ),
+                ],
               ),
             ),
+            _roundButton(Icons.menu_book, () {
+              Navigator.pushNamed(context, AppRoutes.collection);
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _roundButton(IconData icon, VoidCallback onTap) {
+    return Material(
+      color: Colors.black38,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Icon(icon, color: Colors.white),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBottom() {
+    if (_photo == null) return _buildShutter();
+    if (_discovery != null) {
+      final h = MediaQuery.of(context).size.height;
+      return Positioned(
+        left: 0,
+        right: 0,
+        bottom: 0,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: h * 0.64),
+          child: ResultPanel(
+            key: ValueKey(_discovery),
+            discovery: _discovery!,
+            buddy: _buddy,
+            inferenceMs: _inferenceMs,
+            onRetake: _retake,
+            photoPath: _photo!.path,
+            library: _library!,
           ),
         ),
-        if (showingResults)
-          Expanded(
-            flex: 4,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-              child: ResultPanel(
-                key: ValueKey(_discovery),
-                discovery: _discovery!,
-                buddy: _buddy,
-                inferenceMs: _inferenceMs,
-                onRetake: _retake,
-                photoPath: _photo!.path,
-                library: _library!,
+      );
+    }
+    if (_analyzing) return _buildBusy('Checking your photo...');
+    if (_recognizing) return _buildBusy('Looking closely...');
+    return _buildWarning();
+  }
+
+  Widget _buildShutter() {
+    if (_error != null || _controller == null) {
+      return const Positioned(left: 0, right: 0, bottom: 0, child: SizedBox());
+    }
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 0,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: const Text(
+                  'Point at something and tap!',
+                  style: TextStyle(color: Colors.white, fontSize: 16),
+                ),
               ),
-            ),
-          )
-        else
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 0, 24, 20),
-            child: _recognizing
-                ? _buildBusy('Looking closely...')
-                : _analyzing
-                    ? _buildBusy('Checking your photo...')
-                    : _buildCoachPanel(),
+              const SizedBox(height: 16),
+              GestureDetector(
+                onTap: _busy ? null : _takePhoto,
+                child: Container(
+                  width: 84,
+                  height: 84,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                    border: Border.all(color: AppTheme.orange, width: 8),
+                  ),
+                  child: _busy
+                      ? const Padding(
+                          padding: EdgeInsets.all(22),
+                          child: CircularProgressIndicator(strokeWidth: 4),
+                        )
+                      : const Icon(Icons.camera_alt,
+                          color: AppTheme.orange, size: 34),
+                ),
+              ),
+            ],
           ),
-      ],
+        ),
+      ),
     );
   }
 
   Widget _buildBusy(String text) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const CircularProgressIndicator(),
-        const SizedBox(height: 8),
-        Text(text, style: Theme.of(context).textTheme.titleMedium),
-      ],
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 0,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 36),
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(30),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 3),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(text, style: Theme.of(context).textTheme.titleMedium),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 
-  Widget _buildCoachPanel() {
+  Widget _buildWarning() {
     final coach = _coach;
-    if (coach == null) {
-      return ElevatedButton.icon(
-        onPressed: _retake,
-        icon: const Icon(Icons.replay),
-        label: const Text('Retake'),
-      );
+    var message = 'Oops! Let\u2019s try again!';
+    if (coach != null) {
+      final other = coach.quality == PhotoQuality.tooDark ||
+          coach.quality == PhotoQuality.tooBright ||
+          coach.quality == PhotoQuality.unreadable;
+      message = other
+          ? coach.message
+          : 'Hold still! Your photo is a little wobbly. Let\u2019s try again!';
     }
-    final shaky = _shake != null && _shake! > shakeThreshold;
-    final good = coach.isGood && !shaky;
-
-    final otherProblem = coach.quality == PhotoQuality.tooDark ||
-        coach.quality == PhotoQuality.tooBright ||
-        coach.quality == PhotoQuality.unreadable;
-    final String message;
-    if (otherProblem) {
-      message = coach.message;
-    } else if (shaky || coach.quality == PhotoQuality.blurry) {
-      message = 'Hold still! Your photo is a little wobbly. Let\u2019s try again!';
-    } else {
-      message = coach.message;
-    }
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          message,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.titleMedium,
+    return Positioned(
+      left: 0,
+      right: 0,
+      bottom: 0,
+      child: Container(
+        padding: EdgeInsets.fromLTRB(
+            18, 18, 18, 14 + MediaQuery.of(context).padding.bottom),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
         ),
-        const SizedBox(height: 4),
-        // Debug line for tuning (we will hide it later)
-        Text(
-          'sharpness ${coach.sharpness.toStringAsFixed(0)}'
-          '  |  brightness ${coach.brightness.toStringAsFixed(0)}'
-          '  |  shake ${_shake == null ? 'n/a' : _shake!.toStringAsFixed(2)}',
-          style: Theme.of(context).textTheme.bodySmall,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                const BuddyFace(size: 64),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(message,
+                      style: Theme.of(context).textTheme.titleMedium),
+                ),
+              ],
+            ),
+            if (kShowDebug && coach != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  'sharpness ${coach.sharpness.toStringAsFixed(0)}'
+                  '  |  brightness ${coach.brightness.toStringAsFixed(0)}'
+                  '  |  shake ${_shake == null ? 'n/a' : _shake!.toStringAsFixed(2)}',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            const SizedBox(height: 14),
+            ElevatedButton.icon(
+              onPressed: _retake,
+              icon: const Icon(Icons.replay),
+              label: const Text('Try again'),
+            ),
+            TextButton(
+              onPressed: _recognize,
+              child: const Text('Use it anyway'),
+            ),
+          ],
         ),
-        const SizedBox(height: 12),
-        if (good)
-          ElevatedButton.icon(
-            onPressed: _recognize,
-            icon: const Icon(Icons.check_circle),
-            label: const Text('Looks good!'),
-          ),
-        if (good) const SizedBox(height: 12),
-        ElevatedButton.icon(
-          onPressed: _retake,
-          icon: const Icon(Icons.replay),
-          label: const Text('Retake'),
-        ),
-        if (!good) ...[
-          const SizedBox(height: 12),
-          TextButton(
-            onPressed: _recognize,
-            child: const Text('Use it anyway'),
-          ),
-        ],
-      ],
+      ),
     );
   }
 
   Widget _buildError() {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.no_photography, size: 72),
-            const SizedBox(height: 16),
-            Text(_error!, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: _initCamera,
-              child: const Text('Try again'),
-            ),
-          ],
+    return Container(
+      color: Colors.black87,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.no_photography, size: 72, color: Colors.white),
+              const SizedBox(height: 16),
+              Text(
+                _error!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 16),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: _initCamera,
+                child: const Text('Try again'),
+              ),
+            ],
+          ),
         ),
       ),
     );

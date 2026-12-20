@@ -24,8 +24,8 @@ class TalkingBuddy {
   Future<void> init() async {
     try {
       await _tts.setLanguage('en-US');
-      await _tts.setSpeechRate(0.42); // a little slower so children can follow
-      await _tts.setPitch(1.25); // a little higher = friendlier
+      await _tts.setSpeechRate(0.40); // a little slower so children can follow
+      await _tts.setPitch(1.5); // a little higher = friendlier
       await _tts.setVolume(1.0);
       _tts.setStartHandler(() => _setSpeaking(true));
       _tts.setCompletionHandler(() => _setSpeaking(false));

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/content/badges.dart';
 import '../../core/content/card_library.dart';
 import '../../core/data/app_db.dart';
+import '../../core/theme/app_theme.dart';
 
 class CollectionScreen extends StatefulWidget {
   const CollectionScreen({super.key});
@@ -82,10 +83,12 @@ class _CollectionScreenState extends State<CollectionScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(_error!, textAlign: TextAlign.center),
-                ))
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Text(_error!, textAlign: TextAlign.center),
+                  ),
+                )
               : _buildBook(),
     );
   }
@@ -94,12 +97,22 @@ class _CollectionScreenState extends State<CollectionScreen> {
     final lib = _lib!;
     final stats = CollectionStats.from(_finds, lib);
     final cards = lib.all;
+    final badges = BadgeCatalog.all;
     final theme = Theme.of(context);
+
+    SliverGridDelegate grid(double ratio) =>
+        SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          mainAxisSpacing: 10,
+          crossAxisSpacing: 10,
+          childAspectRatio: ratio,
+        );
+
     return CustomScrollView(
       slivers: [
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -116,33 +129,36 @@ class _CollectionScreenState extends State<CollectionScreen> {
                         ? 0
                         : stats.distinct / stats.totalClasses,
                     minHeight: 14,
+                    color: AppTheme.orange,
+                    backgroundColor: Colors.orange.shade100,
                   ),
                 ),
-                const SizedBox(height: 16),
-                Text('Badges', style: theme.textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final b in BadgeCatalog.all) _badgeChip(b, stats),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text('The book', style: theme.textTheme.titleMedium),
+                const SizedBox(height: 18),
+                Text('My badges', style: theme.textTheme.titleMedium),
               ],
             ),
           ),
         ),
         SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          sliver: SliverGrid(
+            gridDelegate: grid(1.0),
+            delegate: SliverChildBuilderDelegate(
+              (context, i) => _badgeTile(badges[i], badges[i].test(stats)),
+              childCount: badges.length,
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Text('The book', style: theme.textTheme.titleMedium),
+          ),
+        ),
+        SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           sliver: SliverGrid(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.85,
-            ),
+            gridDelegate: grid(0.85),
             delegate: SliverChildBuilderDelegate(
               (context, i) => _tile(cards[i]),
               childCount: cards.length,
@@ -153,20 +169,47 @@ class _CollectionScreenState extends State<CollectionScreen> {
     );
   }
 
-  Widget _badgeChip(BadgeDef b, CollectionStats stats) {
-    final unlocked = b.test(stats);
-    return ActionChip(
-      backgroundColor: unlocked ? Colors.amber.shade100 : Colors.grey.shade200,
-      label: Text('${unlocked ? b.emoji : '\u{1F512}'} ${b.name}'),
-      onPressed: () => showDialog<void>(
+  Widget _badgeTile(BadgeDef b, bool unlocked) {
+    final theme = Theme.of(context);
+    return GestureDetector(
+      onTap: () => showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          title: Text('${b.emoji} ${b.name}'),
+          title: Text('${unlocked ? b.emoji : '\u{1F512}'} ${b.name}'),
           content: Text(unlocked ? b.description : 'To get it: ${b.description}'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
               child: const Text('OK'),
+            ),
+          ],
+        ),
+      ),
+      child: Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: unlocked ? const Color(0xFFFFF3D6) : Colors.grey.shade200,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: unlocked ? const Color(0xFFFFB300) : Colors.grey.shade400,
+            width: 2.5,
+          ),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(unlocked ? b.emoji : '\u{1F512}',
+                style: const TextStyle(fontSize: 30)),
+            const SizedBox(height: 4),
+            Text(
+              b.name,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(
+                fontWeight: FontWeight.bold,
+                color: unlocked ? null : Colors.grey.shade600,
+              ),
             ),
           ],
         ),
@@ -261,12 +304,10 @@ class _CollectionScreenState extends State<CollectionScreen> {
               ),
             ),
             const SizedBox(height: 4),
-            Wrap(
-              spacing: 8,
-              children: [
-                Chip(label: Text(c.category)),
-                Chip(label: Text(c.rarityLabel)),
-              ],
+            Chip(
+              label: Text(c.category),
+              backgroundColor: color.shade100,
+              side: BorderSide.none,
             ),
             const SizedBox(height: 8),
             for (final f in c.facts)

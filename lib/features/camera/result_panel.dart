@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../core/app_config.dart';
 import '../../core/content/card_library.dart';
 import '../../core/content/discovery.dart';
+import '../../core/theme/app_theme.dart';
+import '../../core/ui/buddy_face.dart';
 import '../../core/voice/talking_buddy.dart';
 import 'collect_button.dart';
 
@@ -46,6 +49,21 @@ class _ResultPanelState extends State<ResultPanel> {
     widget.buddy.speak(_script());
   }
 
+  static const Set<String> _plural = {
+    'Shoes',
+    'Scissors',
+    'Sunglasses',
+    'Headphones',
+  };
+
+  static String _itsPhrase(String name, {bool spoken = false}) {
+    final its = spoken ? "It's" : 'It\u2019s';
+    if (_plural.contains(name)) return '$its $name!';
+    final first = name.isEmpty ? '' : name[0].toLowerCase();
+    final art = (first.isNotEmpty && 'aeiou'.contains(first)) ? 'an' : 'a';
+    return '$its $art $name!';
+  }
+
   String _script() {
     final d = widget.discovery;
     if (d.mystery) {
@@ -54,17 +72,15 @@ class _ResultPanelState extends State<ResultPanel> {
     }
     final c = d.options[_selected];
     if (!c.safe) return 'Ask a grown-up about this one!';
-    final intro = c.rarity == 'rare'
-        ? 'Wow, a rare find!'
-        : c.rarity == 'uncommon'
-            ? 'Great find!'
-            : 'Nice find!';
-    return '$intro This is ${_article(c.name)} ${c.name}. ${c.facts.join(' ')}';
+    return '${_itsPhrase(c.name, spoken: true)} ${c.facts.join(' ')}';
   }
 
-  static String _article(String name) {
-    final first = name.isEmpty ? '' : name[0].toLowerCase();
-    return (first.isNotEmpty && 'aeiou'.contains(first)) ? 'an' : 'a';
+  String _pillText() {
+    final d = widget.discovery;
+    if (d.mystery) return 'A mystery find!';
+    final c = d.options[_selected];
+    if (!c.safe) return 'Ask a grown-up!';
+    return _itsPhrase(c.name);
   }
 
   static MaterialColor _colorFor(String category) {
@@ -86,46 +102,83 @@ class _ResultPanelState extends State<ResultPanel> {
     }
   }
 
-  static Color _rarityColor(String r) => r == 'rare'
-      ? Colors.amber.shade800
-      : r == 'uncommon'
-          ? Colors.blue.shade600
-          : Colors.green.shade600;
-
-  static String _stars(String r) => r == 'rare'
-      ? '\u2605\u2605\u2605'
-      : r == 'uncommon'
-          ? '\u2605\u2605'
-          : '\u2605';
-
   @override
   Widget build(BuildContext context) {
     final d = widget.discovery;
+    final card = d.mystery ? null : d.options[_selected];
+    final bottomInset = MediaQuery.of(context).padding.bottom;
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildBuddyRow(),
-        const SizedBox(height: 12),
-        if (d.mystery) _buildMystery() else _buildCard(d.options[_selected]),
-                if (!d.mystery && d.options[_selected].safe)
-          Padding(
-            padding: const EdgeInsets.only(top: 12),
-            child: CollectButton(
-              key: ValueKey(d.options[_selected].id),
-              card: d.options[_selected],
-              photoPath: widget.photoPath,
-              library: widget.library,
+        Padding(
+          padding: const EdgeInsets.only(left: 16, bottom: 10, right: 16),
+          child: _pill(_pillText()),
+        ),
+        Flexible(
+          child: Container(
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+              boxShadow: [
+                BoxShadow(color: Colors.black26, blurRadius: 12),
+              ],
+            ),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(18, 16, 18, 12 + bottomInset),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _buildBuddyRow(),
+                  const SizedBox(height: 12),
+                  if (d.mystery) _buildMystery() else _buildCardBody(card!),
+                  if (!d.mystery && d.options.length > 1) _buildChoices(d),
+                  if (!d.mystery && card!.safe)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 14),
+                      child: CollectButton(
+                        key: ValueKey(card.id),
+                        card: card,
+                        photoPath: widget.photoPath,
+                        library: widget.library,
+                      ),
+                    ),
+                  const SizedBox(height: 4),
+                  TextButton.icon(
+                    onPressed: widget.onRetake,
+                    icon: const Icon(Icons.replay),
+                    label: const Text('Try another photo'),
+                  ),
+                  if (kShowDebug) _buildDebugLine(d),
+                ],
+              ),
             ),
           ),
-        const SizedBox(height: 8),
-        _buildDebugLine(d),
-        const SizedBox(height: 8),
-        ElevatedButton.icon(
-          onPressed: widget.onRetake,
-          icon: const Icon(Icons.replay),
-          label: const Text('Try another photo'),
         ),
       ],
+    );
+  }
+
+  Widget _pill(String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 10),
+      decoration: BoxDecoration(
+        color: AppTheme.pill,
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: const [
+          BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 3)),
+        ],
+      ),
+      child: Text(
+        text,
+        maxLines: 2,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 28,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
     );
   }
 
@@ -140,20 +193,16 @@ class _ResultPanelState extends State<ResultPanel> {
           },
           child: ValueListenableBuilder<bool>(
             valueListenable: widget.buddy.speaking,
-            builder: (context, speaking, _) => AnimatedScale(
-              scale: speaking ? 1.25 : 1.0,
-              duration: const Duration(milliseconds: 300),
-              curve: Curves.easeOutBack,
-              child: const Text('\u{1F916}', style: TextStyle(fontSize: 40)),
-            ),
+            builder: (context, speaking, _) =>
+                BuddyFace(size: 64, talking: speaking),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 10),
         Expanded(
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
             decoration: BoxDecoration(
-              color: theme.colorScheme.secondaryContainer,
+              color: AppTheme.cream,
               borderRadius: BorderRadius.circular(16),
             ),
             child: ValueListenableBuilder<bool>(
@@ -177,84 +226,61 @@ class _ResultPanelState extends State<ResultPanel> {
     );
   }
 
-  Widget _buildCard(CardInfo card) {
+  Widget _buildCardBody(CardInfo card) {
     final theme = Theme.of(context);
     final color = _colorFor(card.category);
     return TweenAnimationBuilder<double>(
       key: ValueKey(card.id),
-      tween: Tween<double>(begin: 0.85, end: 1.0),
-      duration: const Duration(milliseconds: 500),
+      tween: Tween<double>(begin: 0.9, end: 1.0),
+      duration: const Duration(milliseconds: 450),
       curve: Curves.elasticOut,
       builder: (context, scale, child) =>
           Transform.scale(scale: scale, child: child),
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
-            decoration: BoxDecoration(
-              color: color.shade50,
-              borderRadius: BorderRadius.circular(28),
-              border: Border.all(color: color.shade300, width: 4),
-            ),
-            child: Column(
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: color.shade50,
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: color.shade300, width: 3),
+        ),
+        child: Column(
+          children: [
+            Row(
               children: [
                 CircleAvatar(
-                  radius: 44,
+                  radius: 32,
                   backgroundColor: color.shade100,
-                  child: Text(card.emoji, style: const TextStyle(fontSize: 48)),
+                  child: Text(card.emoji, style: const TextStyle(fontSize: 34)),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  card.name,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: color.shade900,
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        card.name,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: color.shade900,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Chip(
+                        label: Text(card.category),
+                        backgroundColor: color.shade100,
+                        side: BorderSide.none,
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 4),
-                Chip(
-                  label: Text(card.category),
-                  backgroundColor: color.shade100,
-                  side: BorderSide.none,
-                ),
-                const SizedBox(height: 8),
-                ..._factWidgets(card),
               ],
             ),
-          ),
-          Positioned(
-            top: -8,
-            right: -4,
-            child: Transform.rotate(
-              angle: 0.2,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(
-                  color: _rarityColor(card.rarity),
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 4,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Text(
-                  '${_stars(card.rarity)} ${card.rarityLabel}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            ..._factWidgets(card),
+          ],
+        ),
       ),
     );
   }
@@ -301,17 +327,12 @@ class _ResultPanelState extends State<ResultPanel> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.blueGrey.shade50,
-        borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: Colors.blueGrey.shade300, width: 4),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Colors.blueGrey.shade300, width: 3),
       ),
       child: Column(
         children: [
-          const Text('\u2753', style: TextStyle(fontSize: 56)),
-          Text(
-            'Mystery find!',
-            style: theme.textTheme.headlineSmall
-                ?.copyWith(fontWeight: FontWeight.bold),
-          ),
+          const Text('\u2753', style: TextStyle(fontSize: 52)),
           const SizedBox(height: 4),
           Text(
             'I\u2019m not sure what this is yet. Try another photo!',
@@ -351,7 +372,6 @@ class _ResultPanelState extends State<ResultPanel> {
     );
   }
 
-  // Debug line: raw guesses (we will hide it later)
   Widget _buildDebugLine(Discovery d) {
     final guesses = d.guesses
         .map((p) => '${p.name} ${(p.confidence * 100).round()}%')

@@ -112,6 +112,22 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
     );
   }
 
+  Widget _heading(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(8, 16, 8, 6),
+        child: Text(
+          text,
+          style: Theme.of(context)
+              .textTheme
+              .titleMedium
+              ?.copyWith(fontWeight: FontWeight.bold),
+        ),
+      );
+
+  Widget _para(String text) => Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        child: Text(text),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -132,15 +148,32 @@ class _ParentCornerScreenState extends State<ParentCornerScreen> {
             onTap: _reset,
           ),
           const Divider(),
-          const Padding(
-            padding: EdgeInsets.all(8),
-            child: Text(
-              'About Poke\u2019Vision\n\n'
-              'Photos and the collection stay on this phone. '
-              'There are no accounts and no ads. The app recognises objects '
-              'with a small AI model that runs on the phone itself.',
-            ),
-          ),
+          _heading('About Poke\u2019Vision'),
+          _heading('Disclaimer'),
+          _para('Photos and the collection stay on this phone. There are no '
+              'accounts and no ads. The app recognises objects with a small AI '
+              'model that runs on the phone itself, so it can sometimes be '
+              'wrong. When it is not sure it says \u201CMystery find!\u201D. '
+              'Sharp things such as knives and scissors always show \u201CAsk a '
+              'grown-up\u201D. Please stay with your child while they play.'),
+          _heading('How to play'),
+          _para('1. Tap \u201CFind something!\u201D.'),
+          _para('2. Point the camera at an object and tap the big round button.'),
+          _para('3. The orange label tells what it is, and Buddy reads out '
+              'fun facts.'),
+          _para('4. Not right? Tap one of the other guesses.'),
+          _para('5. Tap \u201CCollect it!\u201D to keep it in My Collection.'),
+          _para('6. Open My Collection to see everything you found and the '
+              'badges you won.'),
+          _heading('Good to know'),
+          _para('\u2022 Tap Buddy\u2019s face to hear the facts again. The '
+              'speaker button turns the voice off.'),
+          _para('\u2022 \u201CRobot eyes\u201D shows how a computer sees the '
+              'outlines of things.'),
+          _para('\u2022 Good light and a steady hand work best. A wobbly or '
+              'dark photo asks the child to try again.'),
+          _para('\u2022 The voice switch and the reset button are in this '
+              'Parent corner.'),
         ],
       ),
     );
