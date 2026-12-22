@@ -325,7 +325,7 @@ class _PokedexCover extends StatelessWidget {
                           const Expanded(
                             child: Center(
                               child: Text(
-                                'POKEDEX',
+                                'POKEVISION',
                                 style: TextStyle(
                                   color: Color(0xFF2B3A9E),
                                   fontSize: 20,

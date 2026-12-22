@@ -62,7 +62,7 @@ class PhotoCoach {
     return out;
   }
 
-  /// Separable Gaussian filter (Lab 9) on an n x n luminance array.
+  /// Separable Gaussian filter  on an n x n luminance array.
   static List<double> _gauss(List<double> src, int n, double sigma) {
     final r = (sigma * 3).ceil();
     final k = List<double>.generate(2 * r + 1, (i) {
